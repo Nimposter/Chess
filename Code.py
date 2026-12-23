@@ -10,8 +10,8 @@ HalfMoves = 0
 FullMoves = 1
 
 #initializes the board to starting position via an array
-Board = [["r","n","b","q","k","b","n","*"],
-        ["*" for _ in range(8)],
+Board = [["r","n","b","q","k","b","n","r"],
+        ["p" for _ in range(8)],
         ["*" for _ in range(8)],
         ["*" for _ in range(8)],
         ["*" for _ in range(8)],
@@ -20,7 +20,7 @@ Board = [["r","n","b","q","k","b","n","*"],
         ["R","N","B","Q","K","B","N","R"]]
 
 #dictionary to convert chess coordinates to array indexes
-Coordinates = {
+CoordinatesFile = {
     "a" : 0,
     "b" : 1,
     "c" : 2,
@@ -28,7 +28,9 @@ Coordinates = {
     "e" : 4,
     "f" : 5,
     "g" : 6,
-    "h" : 7,
+    "h" : 7
+}
+CoordinatesRank = {
     "1" : 7,
     "2" : 6,
     "3" : 5,
@@ -153,10 +155,27 @@ def GetMoves():
         
         #loops until user has selected their piece
         while True:
-            #gets input for the square of the piece to move
-            Coords = input("enter Coordinates of piece to be moved: ")
-            source_file = Coordinates.get(Coords[0])
-            source_rank = Coordinates.get(Coords[1])
+            
+            #loops until user has entered a valid input
+            while True:
+                #gets input for the square of the piece to move
+                Coords = input("enter Coordinates of piece to be moved: ")
+                
+                #cleaning input
+                Coords = "".join(Coords.lower().split())
+                
+                try:
+                    if Coords[0] in CoordinatesFile and Coords[1] in CoordinatesRank:
+                        break
+                    else:
+                        print("enter valid coordinates")
+                except IndexError:
+                    pass
+                    
+                    
+            
+            source_file = CoordinatesFile.get(Coords[0])
+            source_rank = CoordinatesRank.get(Coords[1])
             
             #checks user has selected their piece, not opponents or empty square
             if WhiteMove and Board[source_rank][source_file] == Board[source_rank][source_file].upper() != "*":
@@ -181,11 +200,23 @@ def GetMoves():
         
         LegalMoves = FilterLegalMoves(source_file , source_rank , LegalMoves)
         
-        
-        #gets input from user of square to move to
-        Coords2 = input("enter Coordinates of square to move to: ")
-        target_file = Coordinates.get(Coords2[0])
-        target_rank = Coordinates.get(Coords2[1])
+        while True:
+            #gets input from user of square to move to
+            Coords2 = input("enter Coordinates of square to move to: ")
+            
+            #cleaning input
+            Coords2 = "".join(Coords2.lower().split())
+                    
+            try:
+                if Coords2[0] in CoordinatesFile and Coords2[1] in CoordinatesRank:
+                    break
+                else:
+                    print("enter valid coordinates")
+            except IndexError:
+                pass
+                    
+        target_file = CoordinatesFile.get(Coords2[0])
+        target_rank = CoordinatesRank.get(Coords2[1])
         
         #checks whether move user has entered is a legal move or not
         for i in LegalMoves:
